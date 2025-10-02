@@ -1,0 +1,28 @@
+<!-- templates/recommendations.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Recommended Movies</h1>
+        {% if message %}
+            <p>{{ message }}</p>
+        {% elif movies %}
+            <ul>
+                {% for movie in movies %}
+                    <li>{{ movie }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No recommendations available.</p>
+        {% endif %}
+        <a href="/">&#8592; Back to Home</a>
+    </div>
+</body>
+</html>
+
